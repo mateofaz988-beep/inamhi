@@ -1,0 +1,20 @@
+<div class="p-8 bg-gray-50 min-h-screen">
+  <header class="flex justify-between items-center mb-8">
+    <div>
+      <h1 class="text-3xl font-extrabold text-gray-900">Panel de Control</h1>
+      <p class="text-gray-600 font-medium">Bienvenido, {{ adminName }}</p>
+    </div>
+    <button class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 rounded-xl font-bold shadow-md transition">
+      + Nuevo Funcionario
+    </button>
+  </header>
+
+  <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+    <div class="mb-4 flex items-center justify-between">
+      <h2 class="font-bold text-blue-900 uppercase tracking-wider">Listado Maestro - Abril 2026</h2>
+      <span class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full uppercase">Modo Editor</span>
+    </div>
+    
+    <app-tabla-empleados></app-tabla-empleados>
+  </div>
+</div>

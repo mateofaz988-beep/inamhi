@@ -1,0 +1,62 @@
+<div class="space-y-4">
+  <div class="relative">
+    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+      <span class="text-gray-400">🔍</span>
+    </div>
+    <input 
+      type="text" 
+      [(ngModel)]="filtroBusqueda"
+      placeholder="Buscar por nombre o cédula..." 
+      class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm transition duration-150 ease-in-out"
+    >
+  </div>
+
+  <div class="overflow-hidden bg-white shadow-md rounded-xl border border-gray-200">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-blue-900">
+        <tr>
+          <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-white uppercase tracking-wider">
+            Cédula
+          </th>
+          <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-white uppercase tracking-wider">
+            Nombre del Funcionario
+          </th>
+          <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-white uppercase tracking-wider">
+            Cargo
+          </th>
+          <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-white uppercase tracking-wider">
+            Proceso / Dirección
+          </th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-100">
+        <tr *ngFor="let p of personalFiltrado" class="hover:bg-blue-50 transition-colors duration-200">
+          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-700">
+            {{ p.cedula }}
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-semibold uppercase">
+            {{ p.nombre }}
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 uppercase">
+            {{ p.cargo }}
+          </td>
+          <td class="px-6 py-4 text-sm text-gray-500 italic uppercase">
+            {{ p.proceso }}
+          </td>
+        </tr>
+
+        <tr *ngIf="personalFiltrado.length === 0">
+          <td colspan="4" class="px-6 py-10 text-center text-gray-400">
+            No se encontraron funcionarios que coincidan con la búsqueda.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flex items-center justify-between px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg">
+    <div class="text-sm text-gray-700">
+      Mostrando <span class="font-bold">{{ personalFiltrado.length }}</span> registros
+    </div>
+  </div>
+</div>
