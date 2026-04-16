@@ -1,11 +1,12 @@
-import { provideHttpClient } from '@angular/common/http';
 import { ApplicationConfig } from '@angular/core';
-import { routes } from './app.routes';
 import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http'; // <--- AGREGA ESTO
+
+import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
-    provideHttpClient() // <-- AGREGAR ESTO
+    provideHttpClient() // <--- Y AGREGA ESTO EN LA LISTA
   ]
 };

@@ -1,62 +1,146 @@
-<div class="space-y-4">
-  <div class="relative">
-    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-      <span class="text-gray-400">🔍</span>
+<div class="matriz-container animate__animated animate__fadeIn">
+  <div class="card shadow-2xl border-0 overflow-hidden">
+    
+    <div class="card-header bg-dark-blue py-4 px-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center">
+        <div class="icon-box me-3">
+          <i class="bi bi-person-lines-fill text-white fs-4"></i>
+        </div>
+        <div>
+          <h2 class="text-white mb-0 fs-5 fw-black letter-spacing-tight">MATRIZ INTEGRAL DE PERSONAL</h2>
+          <small class="text-blue-200 opacity-75">Sistema de Gestión de Talento Humano - INAMHI</small>
+        </div>
+      </div>
+      
+      <div class="search-wrapper">
+        <i class="bi bi-search search-icon"></i>
+        <input type="text" 
+               class="form-control search-input" 
+               placeholder="Buscar por Nro, nombre, cédula o cargo..." 
+               [(ngModel)]="searchText"
+               (keyup)="buscar()">
+      </div>
+
+      <div class="actions-group">
+      </div>
     </div>
-    <input 
-      type="text" 
-      [(ngModel)]="filtroBusqueda"
-      placeholder="Buscar por nombre o cédula..." 
-      class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm transition duration-150 ease-in-out"
-    >
-  </div>
 
-  <div class="overflow-hidden bg-white shadow-md rounded-xl border border-gray-200">
-    <table class="min-w-full divide-y divide-gray-200">
-      <thead class="bg-blue-900">
-        <tr>
-          <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-white uppercase tracking-wider">
-            Cédula
-          </th>
-          <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-white uppercase tracking-wider">
-            Nombre del Funcionario
-          </th>
-          <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-white uppercase tracking-wider">
-            Cargo
-          </th>
-          <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-white uppercase tracking-wider">
-            Proceso / Dirección
-          </th>
-        </tr>
-      </thead>
-      <tbody class="bg-white divide-y divide-gray-100">
-        <tr *ngFor="let p of personalFiltrado" class="hover:bg-blue-50 transition-colors duration-200">
-          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-700">
-            {{ p.cedula }}
-          </td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-semibold uppercase">
-            {{ p.nombre }}
-          </td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 uppercase">
-            {{ p.cargo }}
-          </td>
-          <td class="px-6 py-4 text-sm text-gray-500 italic uppercase">
-            {{ p.proceso }}
-          </td>
-        </tr>
+    <div class="card-body p-0">
+      <div class="table-responsive custom-scrollbar">
+        <table class="table table-hover align-middle mb-0 custom-table">
+          <thead>
+            <tr>
+              <th class="sticky-col-id">ID</th>
+              <th class="sticky-col-nro">Nro</th>
+              <th class="min-w-120">Cédula</th>
+              <th class="min-w-300 sticky-col-name">Nombres Completos</th>
+              <th class="min-w-150">Modalidad</th>
+              <th class="min-w-200">Cargo</th>
+              <th class="min-w-120">RMU</th>
+              <th class="min-w-200">Unidad Administrativa</th>
+              <th class="min-w-120">F. Ingreso</th>
+              <th class="min-w-120">F. Nacimiento</th>
+              <th class="min-w-300">Dirección Domiciliaria</th>
+              <th class="min-w-220">Correo Institucional</th>
+              <th class="min-w-150">Teléfono</th>
+              <th class="min-w-100 text-center">Género</th>
+              <th class="min-w-180">Instrucción</th>
+              <th class="min-w-180">Profesión</th>
+              <th class="min-w-120 text-center">Vulnerable</th>
+              <th class="min-w-150">Discapacidad</th>
+              <th class="min-w-120 text-center">% Disc.</th>
+              <th class="min-w-150">Etnia</th>
+              <th class="min-w-150">Rol de Usuario</th>
+              <th class="min-w-300">Observaciones</th>
+            </tr>
+          </thead>
+          
+          <tbody>
+            <tr *ngFor="let empleado of personalFiltrado" class="row-hover">
+              <td class="text-center small text-muted sticky-col-id">{{ empleado.id }}</td>
+              <td class="text-center fw-bold sticky-col-nro">{{ empleado.nro }}</td>
+              <td class="text-center font-monospace text-slate-600">{{ empleado.cedula }}</td>
+              <td class="fw-bold text-dark-blue sticky-col-name name-cell">
+                {{ empleado.nombres }}
+              </td>
+              
+              <td><span class="badge-soft badge-modalidad">{{ empleado.modalidad }}</span></td>
+              <td class="small fw-medium text-slate-500">{{ empleado.cargo }}</td>
+              <td class="text-end fw-black text-success">
+                {{ empleado.rmu | currency:'USD':'symbol':'1.2-2' }}
+              </td>
+              <td class="small">{{ empleado.unidad }}</td>
+              <td class="text-center small">{{ empleado.fecha_ingreso | date:'dd/MM/yyyy' }}</td>
+              <td class="text-center small">{{ empleado.fecha_nacimiento | date:'dd/MM/yyyy' }}</td>
+              <td class="small text-muted">{{ empleado.direccion }}</td>
+              <td class="small">
+                <a href="mailto:{{empleado.email_inst}}" class="text-blue-600 text-decoration-none">
+                  {{ empleado.email_inst }}
+                </a>
+              </td>
+              <td class="font-monospace small">{{ empleado.telefono }}</td>
+              
+              <td class="text-center">
+                <span class="fw-bold" [ngClass]="empleado.genero === 'M' ? 'text-primary' : 'text-danger'">
+                  {{ empleado.genero }}
+                </span>
+              </td>
+              
+              <td class="small">{{ empleado.instruccion }}</td>
+              <td class="small">{{ empleado.profesion }}</td>
+              
+              <td class="text-center">
+                <div class="d-flex align-items-center justify-content-center">
+                  <span *ngIf="empleado.vulnerable === 'SI'" class="dot-alert"></span>
+                  <span [class.fw-bold]="empleado.vulnerable === 'SI'">{{ empleado.vulnerable }}</span>
+                </div>
+              </td>
+              
+              <td class="small">{{ empleado.tipo_discapacidad || 'N/A' }}</td>
+              
+              <td class="text-center">
+                <div class="d-flex flex-column align-items-center" *ngIf="empleado.porcentaje_disc > 0">
+                  <div class="progress w-100" style="height: 4px; max-width: 60px;">
+                    <div class="progress-bar bg-warning" [style.width.%]="empleado.porcentaje_disc"></div>
+                  </div>
+                  <span class="text-[10px] fw-bold mt-1">{{ empleado.porcentaje_disc }}%</span>
+                </div>
+                <span *ngIf="!empleado.porcentaje_disc || empleado.porcentaje_disc === 0" class="text-muted opacity-50">-</span>
+              </td>
+              
+              <td class="small">{{ empleado.etnia }}</td>
+              <td><span class="badge-role">{{ empleado.rol }}</span></td>
+              
+              <td class="obs-cell">
+                <div class="text-full-obs" [title]="empleado.observaciones">
+                  {{ empleado.observaciones || 'Sin registros adicionales' }}
+                </div>
+              </td>
+            </tr>
 
-        <tr *ngIf="personalFiltrado.length === 0">
-          <td colspan="4" class="px-6 py-10 text-center text-gray-400">
-            No se encontraron funcionarios que coincidan con la búsqueda.
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+            <tr *ngIf="personalFiltrado.length === 0">
+              <td colspan="22" class="text-center py-5 no-results-bg">
+                <div class="py-4">
+                  <i class="bi bi-search text-slate-300 display-1"></i>
+                  <h4 class="text-slate-400 mt-3 fw-bold">No encontramos resultados</h4>
+                  <p class="text-slate-400 small">Intenta con otro Nro, nombre o cédula.</p>
+                  <button class="btn btn-primary btn-sm rounded-pill px-4 mt-2" (click)="searchText=''; buscar()">
+                    Ver todo el personal
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
-  <div class="flex items-center justify-between px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg">
-    <div class="text-sm text-gray-700">
-      Mostrando <span class="font-bold">{{ personalFiltrado.length }}</span> registros
+    <div class="card-footer bg-white py-3 px-4 border-top border-slate-100">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="text-slate-500 small fw-medium">
+          Mostrando <strong>{{ personalFiltrado.length }}</strong> colaboradores registrados
+        </span>
+      </div>
     </div>
   </div>
 </div>

@@ -1,7 +1,7 @@
-// src/app/shared/shared.module.ts
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms'; // <--- ESTA ES LA CLAVE
+import { HttpClientModule } from '@angular/common/http';
 import { TablaEmpleadosComponent } from './components/tabla-empleados/tabla-empleados';
 
 @NgModule({
@@ -10,12 +10,13 @@ import { TablaEmpleadosComponent } from './components/tabla-empleados/tabla-empl
   ],
   imports: [
     CommonModule,
-    FormsModule
+    FormsModule,       // <--- Importarlo aquí habilita [(ngModel)]
+    HttpClientModule
   ],
   exports: [
-    TablaEmpleadosComponent, // <-- ESTO ES LO MÁS IMPORTANTE
+    TablaEmpleadosComponent,
     CommonModule,
-    FormsModule
+    FormsModule        // <--- Exportarlo ayuda a otros módulos
   ]
 })
 export class SharedModule { }

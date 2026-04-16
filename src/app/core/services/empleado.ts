@@ -10,7 +10,7 @@ export class EmpleadoService {
 
   constructor(private http: HttpClient) { }
 
-  getEmpleados(): Observable<Empleado[]> {
-    return this.http.get<Empleado[]>(this.apiUrl);
+  getEmpleados(): Observable<EmpleadoService[]> {
+    return this.http.get<EmpleadoService[]>(this.apiUrl);
   }
 }

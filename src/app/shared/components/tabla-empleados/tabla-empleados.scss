@@ -1,0 +1,185 @@
+// --- VARIABLES DE COLOR ---
+$inamhi-dark: #0f172a;
+$inamhi-blue: #1e3a8a;
+$inamhi-accent: #3b82f6;
+$inamhi-success: #10b981;
+$border-light: #e2e8f0;
+
+.matriz-container {
+  padding: 1.5rem;
+  background-color: #f1f5f9;
+
+  .card {
+    border-radius: 1rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// --- CABECERA ---
+.bg-dark-blue {
+  background: linear-gradient(135deg, $inamhi-dark 0%, $inamhi-blue 100%);
+}
+
+.search-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  .search-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #94a3b8; z-index: 10; }
+  .search-input {
+    padding-left: 3rem;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    &:focus { background: white; color: black; border-color: $inamhi-accent; }
+  }
+}
+
+// --- TABLA Y SCROLL ---
+.table-responsive {
+  max-height: 680px; 
+  overflow: auto;
+  
+  &::-webkit-scrollbar { width: 8px; height: 8px; }
+  &::-webkit-scrollbar-track { background: #f1f5f9; }
+  &::-webkit-scrollbar-thumb { 
+    background: #cbd5e1; 
+    border-radius: 10px; 
+    &:hover { background: $inamhi-blue; } 
+  }
+}
+
+.custom-table {
+  border-collapse: separate; // Necesario para que el sticky funcione correctamente
+  border-spacing: 0;
+  width: 100%;
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 100; // Prioridad máxima para el encabezado
+    background-color: $inamhi-dark !important;
+    color: white !important;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 1rem;
+    text-transform: uppercase;
+    border: none;
+    background-clip: padding-box;
+  }
+
+  tbody td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid $border-light;
+    background-color: white;
+    vertical-align: middle;
+    background-clip: padding-box; // Evita que el fondo se trasluzca en los bordes
+  }
+}
+
+// --- SISTEMA DE COLUMNAS CONGELADAS (STICKY) ---
+
+.sticky-col-id {
+  position: sticky;
+  left: 0;
+  z-index: 40;
+  width: 50px;
+  min-width: 50px;
+  background-color: #ffffff !important;
+  border-right: 1px solid $border-light !important;
+}
+
+.sticky-col-nro {
+  position: sticky;
+  left: 50px; // Ancho exacto de la columna ID
+  z-index: 40;
+  width: 70px;
+  min-width: 70px;
+  background-color: #ffffff !important;
+  border-right: 1px solid $border-light !important;
+}
+
+.sticky-col-name {
+  position: sticky;
+  left: 120px; // Suma de ID (50px) + NRO (70px)
+  z-index: 40;
+  background-color: #ffffff !important;
+  border-right: 2px solid $border-light !important;
+  // Sombra para crear una barrera visual clara contra el contenido que desliza
+  box-shadow: 4px 0 8px -2px rgba(0, 0, 0, 0.15);
+}
+
+// Ajuste para que las cabeceras sigan siendo sticky y tapen el contenido al bajar
+thead th.sticky-col-id { z-index: 110; left: 0; }
+thead th.sticky-col-nro { z-index: 110; left: 50px; }
+thead th.sticky-col-name { z-index: 110; left: 120px; }
+
+// --- ESTILOS DE CELDA ---
+.name-cell {
+  color: $inamhi-blue !important;
+  font-weight: 700;
+}
+
+// Hover sincronizado: cambia el fondo de todas las celdas, incluidas las fijas
+.row-hover:hover {
+  background-color: #f0f7ff !important;
+  td { background-color: #f0f7ff !important; }
+  
+  .sticky-col-id, 
+  .sticky-col-nro, 
+  .sticky-col-name { 
+    background-color: #f0f7ff !important; 
+  }
+}
+
+.text-success { color: $inamhi-success !important; font-weight: 800; }
+.font-monospace { font-family: 'JetBrains Mono', 'Roboto Mono', monospace; font-size: 0.8rem; }
+
+// --- OBSERVACIONES ---
+.obs-cell {
+  min-width: 300px;
+  max-width: 500px;
+}
+
+.text-full-obs {
+  white-space: normal;
+  word-wrap: break-word;
+  font-size: 0.825rem;
+  line-height: 1.4;
+  color: #475569;
+}
+
+// --- COMPONENTES VISUALES ---
+.badge-soft {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.7rem;
+  background: #e0e7ff;
+  color: $inamhi-blue;
+}
+
+.badge-role {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  border: 1px solid $border-light;
+}
+
+.dot-alert {
+  height: 8px; width: 8px;
+  background: #ef4444;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}

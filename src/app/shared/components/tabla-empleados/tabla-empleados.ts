@@ -1,56 +1,62 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-tabla-empleados',
+  standalone: false, // Manteniéndolo según tu requerimiento
   templateUrl: './tabla-empleados.html',
-  styleUrls: ['./tabla-empleados.scss'], // O .css según tu proyecto
-  standalone: false // <-- ASEGÚRATE DE QUE ESTÉ EN FALSE O NO ESTÉ
+  styleUrls: ['./tabla-empleados.scss']
 })
 export class TablaEmpleadosComponent implements OnInit {
+  
+  personal: any[] = [];
+  personalFiltrado: any[] = [];
+  searchText: string = '';
 
-  // Lista de personal basada en el reporte de abril 2026
-  personal = [
-    { 
-      cedula: '1720989092', 
-      nombre: 'GAMBOA ORTEGA SARA ISABEL', 
-      cargo: 'SERVIDOR PUBLICO DE APOYO 3', 
-      proceso: 'DIRECCIÓN EJECUTIVA' 
-    },
-    { 
-      cedula: '1713327391', 
-      nombre: 'TOAPANTA SIMBAÑA ERIKA CECILIA', 
-      cargo: 'SERVIDOR PUBLICO DE APOYO 3', 
-      proceso: 'DIRECCIÓN EJECUTIVA' 
-    },
-    { 
-      cedula: '0602980757', 
-      nombre: 'VALLADARES TRIVIÑO EDWIN JAVIER', 
-      cargo: 'SERVIDOR PUBLICO 3', 
-      proceso: 'DIRECCIÓN DE GESTIÓN DE REDES E INFRAESTRUCTURA' 
-    },
-    { 
-      cedula: '1713430344', 
-      nombre: 'ACOSTA GUACHAN MARIA ELENA', 
-      cargo: 'SERVIDOR PUBLICO DE APOYO 4', 
-      proceso: 'DIRECCIÓN DE GESTIÓN DE METEOROLOGÍA' 
-    }
-  ];
-
-  // Variable para el filtro de búsqueda
-  filtroBusqueda: string = '';
-
-  constructor() { }
+  constructor(
+    private http: HttpClient, 
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
-    console.log('Tabla de empleados cargada con ' + this.personal.length + ' registros.');
+    this.obtenerDatos();
   }
 
-  // Método opcional para filtrar (si decides implementarlo luego)
-  get personalFiltrado() {
-    return this.personal.filter(p => 
-      p.nombre.toLowerCase().includes(this.filtroBusqueda.toLowerCase()) ||
-      p.cedula.includes(this.filtroBusqueda)
-    );
+  obtenerDatos() {
+    this.http.get<any[]>('http://localhost:5000/api/personal')
+      .subscribe({
+        next: (data) => {
+          this.personal = data;
+          this.personalFiltrado = data;
+          this.cdr.detectChanges();
+        },
+        error: (error) => {
+          console.error("Error al conectar con Flask:", error);
+        }
+      });
   }
 
+  buscar(): void {
+    const termino = this.searchText.toLowerCase().trim();
+    
+    if (!termino) {
+      this.personalFiltrado = [...this.personal];
+      return;
+    }
+
+    this.personalFiltrado = this.personal.filter(empleado => {
+      // Convertimos a string y validamos existencia para evitar errores de undefined
+      const nro = empleado.nro ? empleado.nro.toString().toLowerCase() : '';
+      const nombres = empleado.nombres ? empleado.nombres.toLowerCase() : '';
+      const cedula = empleado.cedula ? empleado.cedula.toString().toLowerCase() : '';
+      const cargo = empleado.cargo ? empleado.cargo.toLowerCase() : '';
+
+      return (
+        nro.includes(termino) || 
+        nombres.includes(termino) || 
+        cedula.includes(termino) ||
+        cargo.includes(termino)
+      );
+    });
+  }
 }

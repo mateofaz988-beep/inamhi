@@ -3,8 +3,8 @@
   "compilerOptions": {
     "outDir": "./out-tsc/app",
     "types": [],
-    "rootDir": "./src",
-    "baseUrl": "./"
+    "rootDir": "./src"
+
   },
   "include": [
     "src/**/*.ts"

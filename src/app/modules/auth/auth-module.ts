@@ -1,12 +1,13 @@
 import { NgModule } from '@angular/core';
-
-import { AuthRoutingModule } from './auth-routing-module';
-import { SharedModule } from '../../shared/shared-module';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms'; // <--- IMPORTA ESTO
 import { LoginComponent } from './pages/login/login';
-
 
 @NgModule({
   declarations: [LoginComponent],
-  imports: [AuthRoutingModule, SharedModule]
+  imports: [
+    CommonModule,
+    FormsModule // <--- AGREGA ESTO AQUÍ
+  ]
 })
 export class AuthModule { }

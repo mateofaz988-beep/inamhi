@@ -13,6 +13,8 @@ export class LoginComponent {
   constructor(private router: Router) {}
 
   onLogin() {
+    console.log('Intentando iniciar sesión con:', this.username);
+    
     // Lógica de acceso: admin para gestión, cualquier otro para consulta
     if (this.username === 'admin' && this.password === 'admin123') {
       this.router.navigate(['/admin/dashboard']);
